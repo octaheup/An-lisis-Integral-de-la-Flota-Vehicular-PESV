@@ -740,18 +740,6 @@ with col_h:
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
     chart_panel_close()
 
-chart_panel_open("Intensidad de emisiones por vehículo", "Gramos de CO₂ por kilómetro recorrido — a menor valor, más eficiente/limpio")
-fig = go.Figure(go.Bar(
-    x=per_vehicle.sort_values("co2_g_por_km")["placa"],
-    y=per_vehicle.sort_values("co2_g_por_km")["co2_g_por_km"],
-    marker_color=C["purple"], marker=dict(cornerradius=4),
-    hovertemplate="%{y:.0f} g CO₂/km<extra></extra>",
-))
-base_layout(fig, 260)
-fig.update_xaxes(tickangle=-45)
-st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
-chart_panel_close()
-
 # ============================================================
 # FOOTER
 # ============================================================
